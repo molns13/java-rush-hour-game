@@ -1,0 +1,207 @@
+package hu.nye.progtech.rushhour.model;
+
+import org.junit.jupiter.api.Test;
+import java.util.List;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+public class BoardTest {
+    @Test
+    void rowsOutsied() {
+        Board board = new Board(6, 8);
+
+        assertFalse(board.isInBounds(new Position(6, 7)));
+    }
+
+    @Test
+    void colsOutside() {
+        Board board = new Board(6, 8);
+
+        assertFalse(board.isInBounds(new Position(5, 8)));
+    }
+
+    @Test
+    void topLeft() {
+        Board board = new Board(6, 8);
+
+        assertTrue(board.isInBounds(new Position(0, 0)));
+    }
+
+    @Test
+    void bottomRight() {
+        Board board = new Board(6, 8);
+
+        assertTrue(board.isInBounds(new Position(5, 7)));
+    }
+
+    @Test
+    void negativeRow() {
+        Board board = new Board(6, 8);
+
+        assertFalse(board.isInBounds(new Position(-1, 0)));
+    }
+
+    @Test
+    void negativeCol() {
+        Board board = new Board(6, 8);
+
+        assertFalse(board.isInBounds(new Position(0, -1)));
+    }
+
+    @Test
+    void zeroRows() {
+        assertThrows(IllegalArgumentException.class, () -> new Board(0, 8));
+    }
+
+    @Test
+    void negativeRows() {
+        assertThrows(IllegalArgumentException.class, () -> new Board(-1, 8));
+    }
+
+    @Test
+    void zeroCols() {
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 0));
+    }
+
+    @Test
+    void negativeCols() {
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, -1));
+    }
+
+    @Test
+    void storesVehicle() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 1),
+                3,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Board board = new Board(6, 8, List.of(vehicle));
+
+        Vehicle actual = board.getVehicle('A');
+
+        assertSame(vehicle, actual);
+    }
+
+    @Test
+    void duplicateId() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(3,4),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'A',
+                new Position(1, 2),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 8, List.of(vehicle, vehicle2)));
+    }
+
+    @Test
+    void missingVehicle() {
+        Board board = new Board(6, 8);
+
+        Vehicle actual = board.getVehicle('Z');
+
+        assertNull(actual);
+    }
+
+    @Test
+    void nullVehicle() {
+        assertThrows(NullPointerException.class, () -> new Board(6, 8, null));
+    }
+
+    @Test
+    void outsideVehicle() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(5, 7),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 8, List.of(vehicle)));
+    }
+
+    @Test
+    void conflict() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 2),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'B',
+                new Position(2, 2),
+                2,
+                Orientation.VERTICAL,
+                PlayerType.HUMAN
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 8, List.of(vehicle, vehicle2)));
+    }
+
+    @Test
+    void crossing() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'B',
+                new Position(1, 2),
+                2,
+                Orientation.VERTICAL,
+                PlayerType.HUMAN
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 8, List.of(vehicle, vehicle2)));
+    }
+
+    @Test
+    void separateVehicles() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'B',
+                new Position(1, 3),
+                2,
+                Orientation.VERTICAL,
+                PlayerType.HUMAN
+        );
+
+        Board board = new Board(6, 8, List.of(vehicle, vehicle2));
+
+        assertSame(vehicle, board.getVehicle('A'));
+        assertSame(vehicle2, board.getVehicle('B'));
+    }
+}
