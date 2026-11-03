@@ -204,4 +204,41 @@ public class BoardTest {
         assertSame(vehicle, board.getVehicle('A'));
         assertSame(vehicle2, board.getVehicle('B'));
     }
+
+    @Test
+    void possesionedCell() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+        Board board = new Board(6, 8, List.of(vehicle));
+
+        assertSame(vehicle, board.getVehicleAt(new Position(2, 2)));
+        assertFalse(board.isCellEmpty(new Position(2, 2)));
+    }
+
+    @Test
+    void freeCell() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2,1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+        Board board = new Board(6, 8, List.of(vehicle));
+
+        assertNull(board.getVehicleAt(new Position(2, 3)));
+        assertTrue(board.isCellEmpty(new Position(2, 3)));
+    }
+
+    @Test
+    void outsideCell() {
+        Board board = new Board(6, 8);
+
+        assertFalse(board.isCellEmpty(new Position(6, 0)));
+    }
 }

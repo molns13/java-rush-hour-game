@@ -8,6 +8,8 @@ import java.util.Objects;
 public final class Board {
     private final int rows;
     private final int cols;
+    private final Map<Position, Vehicle> cellPossession;
+
 
     public Board(int rows, int cols) {
         this(rows, cols, List.of());
@@ -27,7 +29,6 @@ public final class Board {
     }
 
     private final Map<Character, Vehicle> vehicles;
-
     public Board(int rows, int cols, List<Vehicle> vehiclesList) {
         if (rows <= 0 || cols <= 0) {
             throw new IllegalArgumentException();
@@ -64,9 +65,21 @@ public final class Board {
         }
 
         this.vehicles = Map.copyOf(vehiclesMap);
+        this.cellPossession = Map.copyOf(possession);
     }
 
     public Vehicle getVehicle(char id) {
         return vehicles.get(id);
+    }
+
+    public Vehicle getVehicleAt(Position position) {
+        return cellPossession.get(position);
+    }
+
+    public boolean isCellEmpty(Position position) {
+        if (isInBounds(position) && !cellPossession.containsKey(position)) {
+            return true;
+        }
+        return false;
     }
 }
