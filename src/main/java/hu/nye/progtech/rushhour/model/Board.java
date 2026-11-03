@@ -9,6 +9,7 @@ public final class Board {
     private final int rows;
     private final int cols;
     private final Map<Position, Vehicle> cellPossession;
+    private final Map<Character, ExitPoint> exits;
 
 
     public Board(int rows, int cols) {
@@ -29,7 +30,7 @@ public final class Board {
     }
 
     private final Map<Character, Vehicle> vehicles;
-    public Board(int rows, int cols, List<Vehicle> vehiclesList) {
+    public Board(int rows, int cols, List<Vehicle> vehiclesList, List<ExitPoint> exitsList) {
         if (rows <= 0 || cols <= 0) {
             throw new IllegalArgumentException();
         }
@@ -38,6 +39,7 @@ public final class Board {
         this.cols = cols;
 
         Objects.requireNonNull(vehiclesList);
+        Objects.requireNonNull(exitsList);
 
         Map<Character, Vehicle> vehiclesMap = new HashMap<>();
 
@@ -66,6 +68,37 @@ public final class Board {
 
         this.vehicles = Map.copyOf(vehiclesMap);
         this.cellPossession = Map.copyOf(possession);
+
+        Map<Character, ExitPoint> exitsMap = new HashMap<>();
+
+        for (ExitPoint exitPoint : exitsList) {
+            if (exitsMap.containsKey(exitPoint.carId())) {
+                throw new IllegalArgumentException("Exits already exists!");
+            }
+
+            Position position = exitPoint.position();
+
+            if (!isInBounds(position)) {
+                throw new IllegalArgumentException("Exit is  out of bounds!");
+            }
+
+            boolean onEdge = position.row() == 0
+                    || position.row() == rows - 1
+                    || position.col() == 0
+                    || position.col() == cols - 1;
+
+            if (!onEdge) {
+                throw new IllegalArgumentException("Exit must be on the board edge.");
+            }
+
+            exitsMap.put(exitPoint.carId(), exitPoint);
+        }
+
+        this.exits = Map.copyOf(exitsMap);
+    }
+
+    public Board(int rows, int cols, List<Vehicle> vehiclesList) {
+        this(rows, cols, vehiclesList, List.of());
     }
 
     public Vehicle getVehicle(char id) {
@@ -74,6 +107,10 @@ public final class Board {
 
     public Vehicle getVehicleAt(Position position) {
         return cellPossession.get(position);
+    }
+
+    public ExitPoint getExit(char carId) {
+        return exits.get(carId);
     }
 
     public boolean isCellEmpty(Position position) {

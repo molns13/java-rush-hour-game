@@ -241,4 +241,75 @@ public class BoardTest {
 
         assertFalse(board.isCellEmpty(new Position(6, 0)));
     }
+
+    @Test
+    void storesExits() {
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
+
+        Board board = new Board(6, 8, List.of(),  List.of(exitPoint));
+
+        assertSame(exitPoint, board.getExit('A'));
+    }
+
+    @Test
+    void duplicateExits() {
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
+        ExitPoint exitPoint2 = new ExitPoint(new Position(3, 7), 'A');
+
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 8, List.of(), List.of(exitPoint, exitPoint2)));
+    }
+
+    @Test
+    void missingExits() {
+        Board board = new Board(6, 8);
+
+        ExitPoint exitPoint = board.getExit('A');
+
+        assertNull(exitPoint);
+    }
+
+    @Test
+    void nullExits() {
+        Board board = new Board(6, 8);
+
+        assertThrows(NullPointerException.class, () -> new Board(6, 8, List.of(), null));
+    }
+
+    @Test
+    void outsideExits() {
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 8), 'A');
+
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 8, List.of(), List.of(exitPoint)));
+    }
+
+    @Test
+    void interiorExits() {
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 3), 'A');
+
+        assertThrows(IllegalArgumentException.class, () -> new Board(6, 8, List.of(), List.of(exitPoint)));
+    }
+
+    @Test
+    void topExits() {
+        ExitPoint exitPoint = new ExitPoint(new Position(0, 3), 'A');
+        Board board = new Board(6, 8, List.of(), List.of(exitPoint));
+
+        assertSame(exitPoint, board.getExit('A'));
+    }
+
+    @Test
+    void bottomExits() {
+        ExitPoint exitPoint = new ExitPoint(new Position(5, 3), 'A');
+        Board board = new Board(6, 8, List.of(), List.of(exitPoint));
+
+        assertSame(exitPoint, board.getExit('A'));
+    }
+
+    @Test
+    void leftExits() {
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 0), 'A');
+        Board board = new Board(6, 8, List.of(), List.of(exitPoint));
+
+        assertSame(exitPoint, board.getExit('A'));
+    }
 }
