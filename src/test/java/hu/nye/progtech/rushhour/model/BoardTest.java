@@ -10,6 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+
 
 public class BoardTest {
     @Test
@@ -311,5 +313,28 @@ public class BoardTest {
         Board board = new Board(6, 8, List.of(), List.of(exitPoint));
 
         assertSame(exitPoint, board.getExit('A'));
+    }
+    @Test
+    void movedBoard() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2,1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
+        Board original = new Board(6, 8, List.of(vehicle), List.of(exitPoint));
+        Vehicle moved = vehicle.movedTo(new Position(2, 3));
+        Board updated = original.withMovedVehicle(moved);
+
+        assertSame(moved, updated.getVehicle('A'));
+        assertSame(vehicle, original.getVehicle('A'));
+        assertFalse(original.isCellEmpty(new Position(2, 1)));
+        assertTrue(updated.isCellEmpty(new Position(2, 1)));
+        assertSame(moved, updated.getVehicleAt(new Position(2,4)));
+        assertSame(exitPoint, updated.getExit('A'));
+        assertNotSame(original, updated);
     }
 }

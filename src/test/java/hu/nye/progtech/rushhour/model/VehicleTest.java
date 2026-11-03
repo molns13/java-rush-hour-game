@@ -6,6 +6,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+
 
 
 public class VehicleTest {
@@ -125,5 +127,40 @@ public class VehicleTest {
                 Orientation.HORIZONTAL,
                 null
         ));
+    }
+
+    @Test
+    void movedVehicle() {
+        Vehicle original = new Vehicle(
+                'A',
+                new Position(2,1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle moved = original.movedTo(new Position(2,3));
+
+        assertEquals(new Position(2, 3), moved.getPosition());
+        assertEquals(new Position(2, 1), original.getPosition());
+        assertEquals(original.getId(), moved.getId());
+        assertEquals(original.getOrientation(), moved.getOrientation());
+        assertEquals(original.getOwner(), moved.getOwner());
+        assertEquals(original.getLength(), moved.getLength());
+
+        assertNotSame(original, moved);
+    }
+
+    @Test
+    void nullMovePosition() {
+        Vehicle original = new Vehicle(
+                'A',
+                new Position(2,3),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        assertThrows(NullPointerException.class, () -> original.movedTo(null));
     }
  }

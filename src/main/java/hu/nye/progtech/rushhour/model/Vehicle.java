@@ -57,4 +57,10 @@ public final class Vehicle {
 
         return positions;
     }
+
+    public Vehicle movedTo(Position newPosition) {
+        Vehicle vehicle = new Vehicle(id, newPosition, length, orientation, owner);
+
+        return vehicle;
+    }
 }

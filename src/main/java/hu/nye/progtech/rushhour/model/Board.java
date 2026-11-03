@@ -1,5 +1,6 @@
 package hu.nye.progtech.rushhour.model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -118,5 +119,23 @@ public final class Board {
             return true;
         }
         return false;
+    }
+
+    public Board withMovedVehicle(Vehicle movedVehicle) {
+        if (!vehicles.containsKey(movedVehicle.getId())) {
+            throw new IllegalArgumentException("Unknown vehicle ID!");
+        }
+
+        Map<Character, Vehicle> updatedVehicle = new HashMap<>(vehicles);
+        updatedVehicle.put(movedVehicle.getId(), movedVehicle);
+
+        return new Board(
+                rows,
+                cols,
+                new ArrayList<>(updatedVehicle.values()),
+                new ArrayList<>(exits.values())
+        );
+
+
     }
 }
