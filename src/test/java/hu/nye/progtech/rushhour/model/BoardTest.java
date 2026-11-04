@@ -5,6 +5,7 @@ import java.util.List;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -336,5 +337,68 @@ public class BoardTest {
         assertSame(moved, updated.getVehicleAt(new Position(2,4)));
         assertSame(exitPoint, updated.getExit('A'));
         assertNotSame(original, updated);
+    }
+
+    @Test
+    void noMovedVehicle() {
+        Board board = new Board(6, 8);
+
+        assertThrows(NullPointerException.class, () -> board.withMovedVehicle(null));
+    }
+
+    @Test
+    void unknownMovedVehicle() {
+        Board board = new Board(6,8);
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2,3),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> board.withMovedVehicle(vehicle));
+    }
+
+    @Test
+    void outsideMovedVehicle() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2,1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Board board = new Board(6, 8, List.of(vehicle));
+
+        Vehicle moved = vehicle.movedTo(new Position(2, 7));
+
+        assertThrows(IllegalArgumentException.class, () -> board.withMovedVehicle(moved));
+    }
+
+    @Test
+    void overlappingMovedVehicle() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2,1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'B',
+                new Position(2, 4),
+                2,
+                Orientation.VERTICAL,
+                PlayerType.HUMAN
+        );
+
+        Board board = new Board(6, 8, List.of(vehicle, vehicle2));
+
+        Vehicle moved = vehicle.movedTo(new Position(2, 3));
+
+        assertThrows(IllegalArgumentException.class, () -> board.withMovedVehicle(moved));
     }
 }
