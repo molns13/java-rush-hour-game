@@ -135,7 +135,20 @@ public final class Board {
                 new ArrayList<>(updatedVehicle.values()),
                 new ArrayList<>(exits.values())
         );
+    }
 
+    public Board withoutVehicle(char id) {
+        if (!vehicles.containsKey(id)) {
+            throw new IllegalArgumentException("Unknown vehicle ID!");
+        }
+        Map<Character, Vehicle> updatedVehicle = new HashMap<>(vehicles);
+        updatedVehicle.remove(id);
 
+        return new Board(
+                rows,
+                cols,
+                new ArrayList<>(updatedVehicle.values()),
+                new ArrayList<>(exits.values())
+        );
     }
 }

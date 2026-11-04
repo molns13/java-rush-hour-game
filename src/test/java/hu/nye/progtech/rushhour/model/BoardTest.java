@@ -1,7 +1,9 @@
 package hu.nye.progtech.rushhour.model;
 
 import org.junit.jupiter.api.Test;
+
 import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -94,7 +96,7 @@ public class BoardTest {
     void duplicateId() {
         Vehicle vehicle = new Vehicle(
                 'A',
-                new Position(3,4),
+                new Position(3, 4),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -223,7 +225,7 @@ public class BoardTest {
     void freeCell() {
         Vehicle vehicle = new Vehicle(
                 'A',
-                new Position(2,1),
+                new Position(2, 1),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -245,7 +247,7 @@ public class BoardTest {
     void storesExits() {
         ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
 
-        Board board = new Board(6, 8, List.of(),  List.of(exitPoint));
+        Board board = new Board(6, 8, List.of(), List.of(exitPoint));
 
         assertSame(exitPoint, board.getExit('A'));
     }
@@ -311,11 +313,12 @@ public class BoardTest {
 
         assertSame(exitPoint, board.getExit('A'));
     }
+
     @Test
     void movedBoard() {
         Vehicle vehicle = new Vehicle(
                 'A',
-                new Position(2,1),
+                new Position(2, 1),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -330,7 +333,7 @@ public class BoardTest {
         assertSame(vehicle, original.getVehicle('A'));
         assertFalse(original.isCellEmpty(new Position(2, 1)));
         assertTrue(updated.isCellEmpty(new Position(2, 1)));
-        assertSame(moved, updated.getVehicleAt(new Position(2,4)));
+        assertSame(moved, updated.getVehicleAt(new Position(2, 4)));
         assertSame(exitPoint, updated.getExit('A'));
         assertNotSame(original, updated);
     }
@@ -344,10 +347,10 @@ public class BoardTest {
 
     @Test
     void unknownMovedVehicle() {
-        Board board = new Board(6,8);
+        Board board = new Board(6, 8);
         Vehicle vehicle = new Vehicle(
                 'A',
-                new Position(2,3),
+                new Position(2, 3),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -360,7 +363,7 @@ public class BoardTest {
     void outsideMovedVehicle() {
         Vehicle vehicle = new Vehicle(
                 'A',
-                new Position(2,1),
+                new Position(2, 1),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -377,7 +380,7 @@ public class BoardTest {
     void overlappingMovedVehicle() {
         Vehicle vehicle = new Vehicle(
                 'A',
-                new Position(2,1),
+                new Position(2, 1),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -396,5 +399,44 @@ public class BoardTest {
         Vehicle moved = vehicle.movedTo(new Position(2, 3));
 
         assertThrows(IllegalArgumentException.class, () -> board.withMovedVehicle(moved));
+    }
+
+    @Test
+    void removedVehicle() {
+        Vehicle original = new Vehicle(
+                'A',
+                new Position(2, 3),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle other = new Vehicle(
+                'B',
+                new Position(4,1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
+        Board board = new Board(6, 8, List.of(original, other),  List.of(exitPoint));
+
+        Board updated = board.withoutVehicle('A');
+
+
+        assertNull(updated.getVehicle('A'));
+        assertSame(original, board.getVehicle('A'));
+        assertNotSame(board, updated);
+        assertTrue(updated.isCellEmpty(new Position(2, 3)));
+        assertTrue(updated.isCellEmpty(new Position(2, 4)));
+        assertSame(other, updated.getVehicle('B'));
+        assertSame(exitPoint, updated.getExit('A'));
+    }
+
+    @Test
+    void unknownRemovedVehicle() {
+        Board board = new Board(6, 8);
+        assertThrows(IllegalArgumentException.class, () -> board.withoutVehicle('A'));
     }
 }
