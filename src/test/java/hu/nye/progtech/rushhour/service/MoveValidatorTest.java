@@ -1,0 +1,49 @@
+package hu.nye.progtech.rushhour.service;
+
+import hu.nye.progtech.rushhour.model.Vehicle;
+import hu.nye.progtech.rushhour.model.Position;
+import hu.nye.progtech.rushhour.model.Orientation;
+import hu.nye.progtech.rushhour.model.PlayerType;
+import hu.nye.progtech.rushhour.model.Board;
+import hu.nye.progtech.rushhour.model.Move;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
+import hu.nye.progtech.rushhour.exception.InvalidMoveException;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+
+import org.junit.jupiter.api.Test;
+
+public class MoveValidatorTest {
+    @Test
+    void validHorizontalMoved() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Board board = new Board(6, 8, List.of(vehicle));
+
+        Move move = new Move('A', 1);
+
+        MoveValidator validator = new MoveValidator();
+
+        assertDoesNotThrow(() -> validator.validate(board, move));
+    }
+
+    @Test
+    void unknownVehicle() {
+        Board board = new Board(6, 8);
+        Move move = new Move('A', 1);
+        MoveValidator validator = new MoveValidator();
+
+        assertThrows(InvalidMoveException.class, () -> validator.validate(board, move));
+    }
+}
