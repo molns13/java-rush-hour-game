@@ -81,4 +81,29 @@ public class MoveValidatorTest {
 
         assertThrows(InvalidMoveException.class, () -> validator.validate(board, move));
     }
+
+    @Test
+    void validateThrowsWhenPathBlocked() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 0),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'B',
+                new Position(2, 3),
+                2,
+                Orientation.VERTICAL,
+                PlayerType.NEUTRAL
+        );
+
+        Board board = new Board(6, 8, List.of(vehicle, vehicle2));
+
+        Move move = new Move('A', 4);
+
+        assertThrows(InvalidMoveException.class, () -> new MoveValidator().validate(board, move));
+    }
 }

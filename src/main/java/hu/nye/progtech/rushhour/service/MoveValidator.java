@@ -14,21 +14,41 @@ public class MoveValidator {
             throw new InvalidMoveException("Unknown vehicle ID!");
         }
 
+        int step = 0;
+
+        if (move.distance() > 0) {
+            step = 1;
+        } else if (move.distance() < 0) {
+            step = -1;
+        }
+
+        int steps = Math.abs(move.distance());
+
         int dRow = 0;
         int dCol = 0;
 
         if (vehicle.getOrientation().isHorizontal()) {
-            dCol = move.distance();
+            dCol = step;
         } else {
-            dRow = move.distance();
+            dRow = step;
         }
 
-        Vehicle moved = vehicle.movedTo(vehicle.getPosition().translate(dRow, dCol));
+        for (int i = 1; i <= steps; i++) {
+            Vehicle moved = vehicle.movedTo(vehicle.getPosition().translate(dRow * i, dCol * i));
 
-        for (Position position : moved.getCoveredPositions()) {
-            if (!board.isInBounds(position)) {
-                throw new InvalidMoveException("Move leaves the board!");
+            for (Position position : moved.getCoveredPositions()) {
+                if (!board.isInBounds(position)) {
+                    throw new InvalidMoveException("Move leaves the board!");
+                }
+
+                Vehicle occupant = board.getVehicleAt(position);
+
+                if (occupant != null && occupant.getId() != vehicle.getId()) {
+                    throw new InvalidMoveException("Path is blocked!");
+                }
             }
+
+
         }
     }
 
