@@ -110,7 +110,7 @@ public class MoveValidatorTest {
 
     @Test
     void validateAcceptsOwnExit() {
-        Vehicle vehivle = new Vehicle(
+        Vehicle vehicle = new Vehicle(
                 'A',
                 new Position(2, 4),
                 2,
@@ -120,10 +120,76 @@ public class MoveValidatorTest {
 
         ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
 
-        Board board = new Board(6, 8, List.of(vehivle), List.of(exitPoint));
+        Board board = new Board(6, 8, List.of(vehicle), List.of(exitPoint));
 
         Move move = new Move('A', 3);
 
         assertDoesNotThrow(() -> new MoveValidator().validate(board, move));
+    }
+
+    @Test
+    void validateThrowsWhenBlockedNearExit() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 6),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'B',
+                new Position(1, 3),
+                2,
+                Orientation.VERTICAL,
+                PlayerType.NEUTRAL
+        );
+
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
+
+        Board board = new Board(6, 8, List.of(vehicle, vehicle2), List.of(exitPoint));
+
+        Move move = new Move('A', -5);
+
+        assertThrows(InvalidMoveException.class, () -> new MoveValidator().validate(board, move));
+    }
+
+    @Test
+    void validateAcceptsExitWithExtraDistance() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 4),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
+
+        Board board = new Board(6, 8, List.of(vehicle), List.of(exitPoint));
+
+        Move move = new Move('A', 5);
+
+        assertDoesNotThrow(() -> new MoveValidator().validate(board, move));
+    }
+
+    @Test
+    void validateThrowsWhenForeignExit() {
+        Vehicle vehicle = new Vehicle(
+                'A',
+                new Position(2, 4),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'B');
+        ExitPoint exitPoint2 = new ExitPoint(new Position(4, 7), 'A');
+
+        Board board = new Board(6, 8, List.of(vehicle), List.of(exitPoint, exitPoint2));
+
+        Move move = new Move('A', 3);
+
+        assertThrows(InvalidMoveException.class, () -> new MoveValidator().validate(board, move));
     }
 }
