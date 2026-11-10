@@ -63,4 +63,16 @@ public final class Vehicle {
 
         return vehicle;
     }
+
+    public Vehicle movedBy(int distance) {
+        Position newPosition;
+
+        if (orientation.isHorizontal()) {
+            newPosition = position.translate(0, distance);
+        } else {
+            newPosition = position.translate(distance, 0);
+        }
+
+        return movedTo(newPosition);
+    }
 }

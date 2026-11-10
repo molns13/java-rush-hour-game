@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 
 
-
 public class VehicleTest {
     @Test
     void horizontalPositions() {
@@ -75,7 +74,7 @@ public class VehicleTest {
     }
 
     @Test
-    void zeroLength () {
+    void zeroLength() {
         assertThrows(IllegalArgumentException.class, () -> new Vehicle(
                 'D',
                 new Position(1, 2),
@@ -86,10 +85,10 @@ public class VehicleTest {
     }
 
     @Test
-    void negativeLength () {
+    void negativeLength() {
         assertThrows(IllegalArgumentException.class, () -> new Vehicle(
                 'E',
-                new Position(1,1),
+                new Position(1, 1),
                 -1,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -133,13 +132,13 @@ public class VehicleTest {
     void movedVehicle() {
         Vehicle original = new Vehicle(
                 'A',
-                new Position(2,1),
+                new Position(2, 1),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
         );
 
-        Vehicle moved = original.movedTo(new Position(2,3));
+        Vehicle moved = original.movedTo(new Position(2, 3));
 
         assertEquals(new Position(2, 3), moved.getPosition());
         assertEquals(new Position(2, 1), original.getPosition());
@@ -155,7 +154,7 @@ public class VehicleTest {
     void nullMovePosition() {
         Vehicle original = new Vehicle(
                 'A',
-                new Position(2,3),
+                new Position(2, 3),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
@@ -163,4 +162,34 @@ public class VehicleTest {
 
         assertThrows(NullPointerException.class, () -> original.movedTo(null));
     }
- }
+
+    @Test
+    void movedByShiftsHorizontalVehicle() {
+        Vehicle original = new Vehicle(
+                'A',
+                new Position(2, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle moved = original.movedBy(3);
+
+        assertEquals(new Position(2, 4), moved.getPosition());
+    }
+
+    @Test
+    void movedByShiftsVerticalVehicle() {
+        Vehicle original = new Vehicle(
+                'A',
+                new Position(1, 3),
+                2,
+                Orientation.VERTICAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle moved = original.movedBy(2);
+
+        assertEquals(new Position(3, 3), moved.getPosition());
+    }
+}
