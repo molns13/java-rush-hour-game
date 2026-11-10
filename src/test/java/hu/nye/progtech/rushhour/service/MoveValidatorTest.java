@@ -6,6 +6,7 @@ import hu.nye.progtech.rushhour.model.Orientation;
 import hu.nye.progtech.rushhour.model.PlayerType;
 import hu.nye.progtech.rushhour.model.Board;
 import hu.nye.progtech.rushhour.model.Move;
+import hu.nye.progtech.rushhour.model.ExitPoint;
 
 import java.util.List;
 
@@ -105,5 +106,24 @@ public class MoveValidatorTest {
         Move move = new Move('A', 4);
 
         assertThrows(InvalidMoveException.class, () -> new MoveValidator().validate(board, move));
+    }
+
+    @Test
+    void validateAcceptsOwnExit() {
+        Vehicle vehivle = new Vehicle(
+                'A',
+                new Position(2, 4),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
+
+        Board board = new Board(6, 8, List.of(vehivle), List.of(exitPoint));
+
+        Move move = new Move('A', 3);
+
+        assertDoesNotThrow(() -> new MoveValidator().validate(board, move));
     }
 }

@@ -2,9 +2,10 @@ package hu.nye.progtech.rushhour.service;
 
 import hu.nye.progtech.rushhour.exception.InvalidMoveException;
 import hu.nye.progtech.rushhour.model.Board;
+import hu.nye.progtech.rushhour.model.ExitPoint;
 import hu.nye.progtech.rushhour.model.Move;
-import hu.nye.progtech.rushhour.model.Vehicle;
 import hu.nye.progtech.rushhour.model.Position;
+import hu.nye.progtech.rushhour.model.Vehicle;
 
 public class MoveValidator {
     public void validate(Board board, Move move) {
@@ -38,6 +39,11 @@ public class MoveValidator {
 
             for (Position position : moved.getCoveredPositions()) {
                 if (!board.isInBounds(position)) {
+                    ExitPoint exit = board.getExit(vehicle.getId());
+                    if (exit != null && position.equals(exit.position().translate(dRow, dCol))) {
+                        return;
+                    }
+
                     throw new InvalidMoveException("Move leaves the board!");
                 }
 
