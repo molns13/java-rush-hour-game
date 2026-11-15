@@ -15,13 +15,17 @@ public class MoveGenerator {
 
         int maxDistance = Math.max(board.getRows(), board.getCols());
 
-        for (int distance = 1; distance <= maxDistance; distance++) {
-            try {
-                Move move = new Move(vehicleId, distance);
-                validator.validate(board, move);
-                moves.add(move);
-            } catch (InvalidMoveException e) {
-                break;
+        int[] directions = {1, -1};
+
+        for (int direction : directions) {
+            for (int distance = 1; distance <= maxDistance; distance++) {
+                try {
+                    Move move = new Move(vehicleId, distance * direction);
+                    validator.validate(board, move);
+                    moves.add(move);
+                } catch (InvalidMoveException e) {
+                    break;
+                }
             }
         }
         return moves;

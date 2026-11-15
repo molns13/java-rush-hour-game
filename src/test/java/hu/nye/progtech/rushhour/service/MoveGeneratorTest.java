@@ -36,4 +36,28 @@ public class MoveGeneratorTest {
 
         assertEquals(expected, moves);
     }
+
+    @Test
+    void legalMovesForLeftOnly() {
+        Vehicle vehicle = new Vehicle(
+                'X',
+                new Position(0, 2),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.NEUTRAL
+        );
+
+        Board board = new Board(1, 4, List.of(vehicle));
+
+        MoveGenerator generator = new MoveGenerator();
+
+        List<Move> expected = List.of(
+                new Move('X', -1),
+                new Move('X', -2)
+        );
+
+        List<Move> moves = generator.legalMovesFor(board, 'X');
+
+        assertEquals(expected, moves);
+    }
 }
