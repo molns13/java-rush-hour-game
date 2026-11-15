@@ -1,6 +1,7 @@
 package hu.nye.progtech.rushhour.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +32,7 @@ public final class Board {
     }
 
     private final Map<Character, Vehicle> vehicles;
+
     public Board(int rows, int cols, List<Vehicle> vehiclesList, List<ExitPoint> exitsList) {
         if (rows <= 0 || cols <= 0) {
             throw new IllegalArgumentException();
@@ -104,6 +106,12 @@ public final class Board {
 
     public Vehicle getVehicle(char id) {
         return vehicles.get(id);
+    }
+
+    public List<Character> getVehicleIds() {
+        List<Character> ids = new ArrayList<>(vehicles.keySet());
+        Collections.sort(ids);
+        return List.copyOf(ids);
     }
 
     public Vehicle getVehicleAt(Position position) {

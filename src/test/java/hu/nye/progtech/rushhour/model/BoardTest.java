@@ -4,12 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class BoardTest {
@@ -413,14 +408,14 @@ public class BoardTest {
 
         Vehicle other = new Vehicle(
                 'B',
-                new Position(4,1),
+                new Position(4, 1),
                 2,
                 Orientation.HORIZONTAL,
                 PlayerType.HUMAN
         );
 
         ExitPoint exitPoint = new ExitPoint(new Position(2, 7), 'A');
-        Board board = new Board(6, 8, List.of(original, other),  List.of(exitPoint));
+        Board board = new Board(6, 8, List.of(original, other), List.of(exitPoint));
 
         Board updated = board.withoutVehicle('A');
 
@@ -438,5 +433,36 @@ public class BoardTest {
     void unknownRemovedVehicle() {
         Board board = new Board(6, 8);
         assertThrows(IllegalArgumentException.class, () -> board.withoutVehicle('A'));
+    }
+
+    @Test
+    void vehicleIdsSorted() {
+        Vehicle vehicle1 = new Vehicle(
+                'A',
+                new Position(0, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle2 = new Vehicle(
+                'B',
+                new Position(1, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Vehicle vehicle3 = new Vehicle(
+                'C',
+                new Position(2, 1),
+                2,
+                Orientation.HORIZONTAL,
+                PlayerType.HUMAN
+        );
+
+        Board board = new Board(6, 6, List.of(vehicle3, vehicle1, vehicle2));
+
+        assertEquals(List.of('A', 'B', 'C'), board.getVehicleIds());
     }
 }
