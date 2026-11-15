@@ -12,7 +12,6 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 public class VehicleTest {
     @Test
     void horizontalPositions() {
-        // előkészítjük a járműveket és az elvárt eredményt
         Vehicle vehicle = new Vehicle(
                 'A',
                 new Position(2, 1),
