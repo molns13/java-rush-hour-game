@@ -75,4 +75,33 @@ public final class Vehicle {
 
         return movedTo(newPosition);
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Vehicle other)) {
+            return false;
+        }
+        return id == other.id
+                && length == other.length
+                && position.equals(other.position)
+                && orientation == other.orientation
+                && owner == other.owner;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, position, length, orientation, owner);
+    }
+
+    @Override
+    public String toString() {
+        return "Vehicle{id=" + id
+                + ", position=" + position
+                + ", length=" + length
+                + ", orientation=" + orientation
+                + ", owner=" + owner + "}";
+    }
 }

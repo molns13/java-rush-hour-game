@@ -159,4 +159,31 @@ public final class Board {
                 new ArrayList<>(exits.values())
         );
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Board other)) {
+            return false;
+        }
+        return rows == other.rows
+                && cols == other.cols
+                && vehicles.equals(other.vehicles)
+                && exits.equals(other.exits);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(rows, cols, vehicles, exits);
+    }
+
+    @Override
+    public String toString() {
+        return "Board{rows=" + rows
+                + ", cols=" + cols
+                + ", vehicles=" + vehicles.values()
+                + ", exits=" + exits.values() + "}";
+    }
 }

@@ -465,4 +465,36 @@ public class BoardTest {
 
         assertEquals(List.of('A', 'B', 'C'), board.getVehicleIds());
     }
+
+    @Test
+    void sameContentEquals() {
+        Vehicle vehicle = new Vehicle('A', new Position(0, 0), 2, Orientation.HORIZONTAL, PlayerType.HUMAN);
+        ExitPoint exit = new ExitPoint(new Position(0, 3), 'A');
+
+        Board first = new Board(3, 4, List.of(vehicle), List.of(exit));
+        Board second = new Board(3, 4, List.of(vehicle), List.of(exit));
+
+        assertEquals(first, second);
+        assertEquals(first.hashCode(), second.hashCode());
+    }
+
+    @Test
+    void movedBoardNotEquals() {
+        Vehicle vehicle = new Vehicle('A', new Position(0, 0), 2, Orientation.HORIZONTAL, PlayerType.HUMAN);
+        Board board = new Board(3, 4, List.of(vehicle));
+
+        Board moved = board.withMovedVehicle(vehicle.movedBy(1));
+
+        assertNotEquals(board, moved);
+    }
+
+    @Test
+    void toStringContainsSize() {
+        Board board = new Board(3, 4);
+
+        String text = board.toString();
+
+        assertTrue(text.contains("rows=3"));
+        assertTrue(text.contains("cols=4"));
+    }
 }

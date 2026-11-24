@@ -7,6 +7,8 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class VehicleTest {
@@ -190,5 +192,32 @@ public class VehicleTest {
         Vehicle moved = original.movedBy(2);
 
         assertEquals(new Position(3, 3), moved.getPosition());
+    }
+
+    @Test
+    void sameDataEquals() {
+        Vehicle first = new Vehicle('A', new Position(2, 1), 2, Orientation.HORIZONTAL, PlayerType.HUMAN);
+        Vehicle second = new Vehicle('A', new Position(2, 1), 2, Orientation.HORIZONTAL, PlayerType.HUMAN);
+
+        assertEquals(first, second);
+        assertEquals(first.hashCode(), second.hashCode());
+    }
+
+    @Test
+    void differentPositionNotEquals() {
+        Vehicle first = new Vehicle('A', new Position(2, 1), 2, Orientation.HORIZONTAL, PlayerType.HUMAN);
+        Vehicle second = first.movedBy(1);
+
+        assertNotEquals(first, second);
+    }
+
+    @Test
+    void toStringContainsData() {
+        Vehicle vehicle = new Vehicle('A', new Position(2, 1), 2, Orientation.HORIZONTAL, PlayerType.HUMAN);
+
+        String text = vehicle.toString();
+
+        assertTrue(text.contains("id=A"));
+        assertTrue(text.contains("HUMAN"));
     }
 }
