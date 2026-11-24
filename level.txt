@@ -1,0 +1,12 @@
+# Rush Hour - sample level (6 rows x 12 columns)
+# '.' = empty cell, A = your car, B = computer's car, other letters = neutral cars
+# first line: <rows> <columns>, then the grid, then the exits
+6 12
+..C...D.....
+..C...D.FF..
+AAC...D.....
+...E....H.BB
+...E.GG.H...
+.II.....H.KK
+exit A l3
+exit B a4

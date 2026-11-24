@@ -37,3 +37,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Rush Hour runtime files ###
+rushhour.db
+rushhour.log
+.idea/checkstyle-idea.xml
+.idea/workspace.xml

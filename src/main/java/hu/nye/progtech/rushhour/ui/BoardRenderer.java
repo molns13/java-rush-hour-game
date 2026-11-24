@@ -4,6 +4,7 @@ import hu.nye.progtech.rushhour.model.Board;
 import hu.nye.progtech.rushhour.model.ExitPoint;
 import hu.nye.progtech.rushhour.model.Position;
 import hu.nye.progtech.rushhour.model.Vehicle;
+import hu.nye.progtech.rushhour.model.PlayerType;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,6 +54,8 @@ public class BoardRenderer {
 
         lines.add(border);
         addMarkLine(lines, prefix, bottomMarks);
+        addExitLegend(lines, board);
+
 
         return String.join("\n", lines);
     }
@@ -76,22 +79,63 @@ public class BoardRenderer {
             if (exit == null) {
                 continue;
             }
-            Vehicle vehicle = board.getVehicle(vehicleId);
             Position position = exit.position();
 
-            if (vehicle.getOrientation().isHorizontal()) {
-                if (position.col() == 0) {
-                    left[position.row()] = '<';
-                } else if (position.col() == board.getCols() - 1) {
-                    right[position.row()] = '>';
-                }
-            } else {
-                if (position.row() == 0) {
-                    top[position.col()] = '^';
-                } else if (position.row() == board.getRows() - 1) {
-                    bottom[position.col()] = 'v';
+            switch (exitMark(board, vehicleId)) {
+                case '<' -> left[position.row()] = '<';
+                case '>' -> right[position.row()] = '>';
+                case '^' -> top[position.col()] = '^';
+                case 'v' -> bottom[position.col()] = 'v';
+                default -> {
                 }
             }
+        }
+    }
+
+    private char exitMark(Board board, char vehicleId) {
+        Vehicle vehicle = board.getVehicle(vehicleId);
+        Position position = board.getExit(vehicleId).position();
+
+        if (vehicle.getOrientation().isHorizontal()) {
+            if (position.col() == 0) {
+                return '<';
+            }
+            if (position.col() == board.getCols() - 1) {
+                return '>';
+            }
+        } else {
+            if (position.row() == 0) {
+                return '^';
+            }
+            if (position.row() == board.getRows() - 1) {
+                return 'v';
+            }
+        }
+        return ' ';
+    }
+
+    private void addExitLegend(List<String> lines, Board board) {
+        List<String> entries = new ArrayList<>();
+
+        for (char vehicleId : board.getVehicleIds()) {
+            ExitPoint exit = board.getExit(vehicleId);
+            if (exit == null) {
+                continue;
+            }
+            String entry = vehicleId + " " + exitMark(board, vehicleId) + " "
+                    + exit.position().toDisplayCoordinate();
+
+            PlayerType owner = board.getVehicle(vehicleId).getOwner();
+            if (owner == PlayerType.HUMAN) {
+                entry += " (you)";
+            } else if (owner == PlayerType.COMPUTER) {
+                entry += " (computer)";
+            }
+            entries.add(entry);
+        }
+
+        if (!entries.isEmpty()) {
+            lines.add("Exits: " + String.join(", ", entries));
         }
     }
 

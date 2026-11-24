@@ -46,7 +46,8 @@ public class BoardRendererTest {
                 "2  | A A . B |>",
                 "3  | . . . . |",
                 "   +---------+",
-                "           v");
+                "           v",
+                "Exits: A > d2 (you), B v d3 (computer)");
 
         assertEquals(expected, renderer.render(board));
     }
@@ -67,7 +68,8 @@ public class BoardRendererTest {
                 "1  | . . . . |",
                 "2 <| . B B C |",
                 "3  | . . . C |",
-                "   +---------+");
+                "   +---------+",
+                "Exits: B < a2 (computer), C ^ d1");
 
         assertEquals(expected, renderer.render(board));
     }
